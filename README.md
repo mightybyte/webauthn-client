@@ -101,6 +101,32 @@ standard for them, so they are configuration rather than a constant.
 `sealEndpoints` is the adapter this package ships for Seal Harness and works as
 a template for others.
 
+## Development
+
+A Nix flake provides a dev shell with GHC 9.12.4 (matching `tested-with`),
+`cabal-install`, `hlint` and `ghcid`, and with this project's dependencies
+already registered — so `cabal build` inside the shell uses the Nix-provided
+packages instead of resolving against Hackage.
+
+```console
+$ nix develop
+$ cabal build all
+$ cabal test all
+```
+
+Without entering a shell:
+
+```console
+$ nix build          # the library
+$ nix build .#test   # build and run the hspec suite
+$ nix flake check    # build the library and run the tests
+```
+
+The first invocation downloads a prebuilt GHC and dependency closure from
+`cache.iog.io`. `nixConfig` in `flake.nix` requests that cache, but Nix only
+honors it for flake configs you trust — either pass `--accept-flake-config`
+once, or add the substituter and key to `~/.config/nix/nix.conf`.
+
 ## License
 
 BSD-3-Clause.

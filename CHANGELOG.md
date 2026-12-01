@@ -18,3 +18,5 @@ Policy](https://pvp.haskell.org/).
 - `WebAuthn.Client.Http`: enrollment and authentication against a relying
   party's options/verify endpoints, with a configurable `Endpoints` record and
   a `sealEndpoints` adapter.
+- Nix flake providing a dev shell with GHC 9.12.4, `cabal-install`, `hlint`
+  and `ghcid`, plus `nix build` targets for the library and the test suite.
