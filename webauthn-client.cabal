@@ -23,6 +23,10 @@ extra-doc-files:
     CHANGELOG.md
 tested-with: GHC == 9.12.4
 
+source-repository head
+  type:     git
+  location: https://github.com/mightybyte/webauthn-client.git
+
 common warnings
     default-language: GHC2021
     default-extensions:
