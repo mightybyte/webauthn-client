@@ -11,7 +11,7 @@ description:
   .
   The library builds registration and assertion responses for the standard
   WebAuthn JSON shapes, persists credentials owner-only, and can drive an RP's
-  JSON/HTTP endpoints (with Seal Harness as the shipped adapter).
+  JSON/HTTP endpoints, with a shipped adapter as an example.
 license: BSD-3-Clause
 license-file: LICENSE
 author: Doug Beardsley

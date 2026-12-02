@@ -4,11 +4,11 @@
 -- relying parties use: ask for options, sign them, post the response back.
 --
 -- The endpoints and the session-cookie name are configuration, because there
--- is no standard for them. 'sealEndpoints' is the one concrete adapter this
--- package ships (Seal Harness), and doubles as an example.
+-- is no standard for them. 'exampleEndpoints' is the one concrete adapter this
+-- package ships, and doubles as an example.
 module WebAuthn.Client.Http
   ( Endpoints (..)
-  , sealEndpoints
+  , exampleEndpoints
   , enroll
   , authenticate
   , authenticateWithStore
@@ -45,7 +45,7 @@ data Endpoints = Endpoints
     -- ^ Scheme, host and port, e.g. @https:\/\/gateway.example:9090@.
   , endpointOrigin :: !Text
     -- ^ The origin recorded in @clientDataJSON@, which a reverse proxy may make
-    -- different from 'endpointBaseUrl'. Use 'sealEndpoints' when they match.
+    -- different from 'endpointBaseUrl'. Use 'exampleEndpoints' when they match.
   , endpointRegisterOptions :: !Text
     -- ^ Path returning @PublicKeyCredentialCreationOptions@.
   , endpointRegisterVerify :: !Text
@@ -58,20 +58,21 @@ data Endpoints = Endpoints
     -- ^ Name of the cookie that carries the resulting session token.
   } deriving stock (Eq, Show)
 
--- | Seal Harness's auth API.
-sealEndpoints :: Text -> Endpoints
-sealEndpoints baseUrl = Endpoints
+-- | The auth API used by the shipped adapter.
+exampleEndpoints :: Text -> Endpoints
+exampleEndpoints baseUrl = Endpoints
   { endpointBaseUrl = baseUrl
   , endpointOrigin = stripTrailingSlash baseUrl
   , endpointRegisterOptions = "/api/auth/register/options"
   , endpointRegisterVerify = "/api/auth/register/verify"
   , endpointLoginOptions = "/api/auth/login/options"
   , endpointLoginVerify = "/api/auth/login/verify"
-  , endpointSessionCookie = "seal_session"
+  , endpointSessionCookie = "session"
   }
 
 -- | Enroll a new credential. The extra headers are sent on both the options and
--- the verify request; Seal uses them for its one-time @X-Seal-Enroll-Token@.
+-- the verify request; some relying parties use them for a one-time enrollment
+-- token.
 enroll :: Endpoints -> [(HeaderName, ByteString)] -> IO (Either Text Credential)
 enroll endpoints extraHeaders = do
   mgr <- newManager tlsManagerSettings

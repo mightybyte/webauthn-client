@@ -39,10 +39,10 @@ import WebAuthn.Client.Http
 
 main :: IO ()
 main = do
-  let endpoints = sealEndpoints "https://gateway.example.com:9090"
+  let endpoints = exampleEndpoints "https://gateway.example.com:9090"
 
   -- One-time: redeem an enrollment token for a software credential.
-  enrolled <- enroll endpoints [("X-Seal-Enroll-Token", token)]
+  enrolled <- enroll endpoints [("X-Enroll-Token", token)]
   cred <- case enrolled of
     Left err  -> error (show err)
     Right cred -> pure cred
@@ -98,8 +98,8 @@ mode `0600`.
 
 `Endpoints` describes the four URLs and the session-cookie name; there is no
 standard for them, so they are configuration rather than a constant.
-`sealEndpoints` is the adapter this package ships for Seal Harness and works as
-a template for others.
+`exampleEndpoints` is the adapter this package ships and works as a template for
+others.
 
 ## Development
 
